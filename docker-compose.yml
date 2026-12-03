@@ -53,6 +53,19 @@ services:
       - "8080:8080"
     restart: unless-stopped
 
+  ui:
+    build:
+      context: .
+      dockerfile: packages/ui/Dockerfile
+      args:
+        VITE_API_URL: http://localhost:8080
+    depends_on:
+      api:
+        condition: service_started
+    ports:
+      - "80:80"
+    restart: unless-stopped
+
 volumes:
   postgres-data:
   minio-data:

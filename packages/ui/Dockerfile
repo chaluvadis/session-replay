@@ -1,17 +1,18 @@
 # syntax=docker/dockerfile:1
+ARG VITE_API_URL=http://localhost:8080
 FROM node:26-alpine AS builder
 
 WORKDIR /src
 
-# Install pnpm via corepack
-RUN corepack enable
+# Install pnpm
+RUN npm install -g pnpm@12
 
 # Install workspace dependencies
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY packages/types/package.json ./packages/types/
 COPY packages/sdk/package.json ./packages/sdk/
 COPY packages/ui/package.json ./packages/ui/
-RUN pnpm install --frozen-lockfile
+RUN pnpm install --frozen-lockfile --ignore-scripts
 
 # Copy source
 COPY packages/types/src ./packages/types/src
@@ -24,6 +25,7 @@ COPY packages/ui/vite.config.ts ./packages/ui/
 COPY packages/ui/tsconfig.json ./packages/ui/
 
 # Build all packages
+ENV VITE_API_URL=${VITE_API_URL}
 RUN pnpm run build
 
 # --- Runtime ---
