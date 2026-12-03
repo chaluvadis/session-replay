@@ -1,5 +1,6 @@
 # syntax=docker/dockerfile:1
 ARG VITE_API_URL=http://localhost:8080
+ARG VITE_BASE_PATH=""
 FROM node:26-alpine AS builder
 
 WORKDIR /src
@@ -26,6 +27,7 @@ COPY packages/ui/tsconfig.json ./packages/ui/
 
 # Build all packages
 ENV VITE_API_URL=${VITE_API_URL}
+ENV VITE_BASE_PATH=${VITE_BASE_PATH}
 RUN pnpm run build
 
 # --- Runtime ---

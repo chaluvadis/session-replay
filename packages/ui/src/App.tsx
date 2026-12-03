@@ -20,19 +20,22 @@ function RouterHandler() {
   const navigate = useNavigate();
   const [hasRedirected, setHasRedirected] = useState(false);
 
+  const basename =
+    (import.meta as { env?: { VITE_BASE_PATH?: string } }).env?.VITE_BASE_PATH ??
+    "";
+
   useEffect(() => {
     if (hasRedirected) return;
     const redirect = sessionStorage.getItem("spa-redirect");
     if (redirect) {
-      const basename = "/session-replay/";
       const path = redirect.startsWith(basename)
-        ? redirect.slice(basename.length - 1)
+        ? redirect.slice(basename.length)
         : redirect;
       sessionStorage.removeItem("spa-redirect");
       setHasRedirected(true);
       navigate(path, { replace: true });
     }
-  }, [navigate, hasRedirected]);
+  }, [navigate, hasRedirected, basename]);
 
   return null;
 }
@@ -95,8 +98,12 @@ function Shell() {
 }
 
 export default function App() {
+  const basename =
+    (import.meta as { env?: { VITE_BASE_PATH?: string } }).env?.VITE_BASE_PATH ??
+    "";
+
   return (
-    <BrowserRouter basename="/session-replay/">
+    <BrowserRouter basename={basename}>
       <RouterHandler />
       <Shell />
     </BrowserRouter>

@@ -59,6 +59,7 @@ services:
       dockerfile: packages/ui/Dockerfile
       args:
         VITE_API_URL: http://localhost:8080
+        VITE_BASE_PATH: ""
     depends_on:
       api:
         condition: service_started
