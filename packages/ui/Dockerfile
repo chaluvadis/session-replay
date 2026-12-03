@@ -35,6 +35,8 @@ FROM nginx:1.27-alpine
 
 COPY --from=builder /src/packages/ui/dist /usr/share/nginx/html
 
+COPY packages/ui/nginx.conf /etc/nginx/conf.d/default.conf
+
 EXPOSE 80
 
 ENTRYPOINT ["nginx", "-g", "daemon off;"]

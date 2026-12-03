@@ -81,7 +81,7 @@ export function useRecording() {
       const sdk = new DumbPipeSDK({
         baseUrl:
           (import.meta as { env?: { VITE_API_URL?: string } }).env?.VITE_API_URL ??
-          "https://session-replay.fly.dev",
+          "http://localhost:8080",
       });
       sdkRef.current = sdk;
 
