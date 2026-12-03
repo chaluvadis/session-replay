@@ -2,13 +2,13 @@
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 
 CREATE TABLE IF NOT EXISTS sessions (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    id TEXT PRIMARY KEY,
     status VARCHAR(20) NOT NULL DEFAULT 'recording',
     application VARCHAR(100) NOT NULL,
     environment VARCHAR(50) NOT NULL,
     url TEXT,
-    user_id VARCHAR(255),
-    run_id UUID,
+    user_id TEXT,
+    run_id TEXT,
     started_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     completed_at TIMESTAMPTZ,
     metadata JSONB NOT NULL DEFAULT '{}'
@@ -16,7 +16,7 @@ CREATE TABLE IF NOT EXISTS sessions (
 
 CREATE TABLE IF NOT EXISTS session_chunks (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    session_id UUID NOT NULL REFERENCES sessions(id) ON DELETE CASCADE,
+    session_id TEXT NOT NULL REFERENCES sessions(id) ON DELETE CASCADE,
     chunk_index INTEGER NOT NULL,
     object_key VARCHAR(255) NOT NULL,
     file_size BIGINT NOT NULL,

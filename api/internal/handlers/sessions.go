@@ -182,8 +182,8 @@ func (h *SessionsHandler) CompleteSession(w http.ResponseWriter, r *http.Request
 
 	// Build the UPDATE query dynamically based on provided metadata fields
 	query := "UPDATE sessions SET status = 'completed', completed_at = NOW()"
-	args := []any{sessionID}
-	argIdx := 2
+	var args []any
+	argIdx := 1
 
 	hasMetadata := req.TotalChunks != nil || req.TotalEvents != nil || req.DurationMs != nil
 	if hasMetadata {
@@ -208,6 +208,7 @@ func (h *SessionsHandler) CompleteSession(w http.ResponseWriter, r *http.Request
 	}
 
 	query += fmt.Sprintf(" WHERE id = $%d AND status = 'recording'", argIdx)
+	args = append(args, sessionID)
 
 	result, err := h.db.Exec(r.Context(), query, args...)
 	if err != nil {
